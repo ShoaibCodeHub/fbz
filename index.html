@@ -20,14 +20,24 @@
             margin: auto;
             background-color: white;
         }
-        #box header {align-self: center; background-color: #5f0000;}
+        #box header {align-self: center; background-color: #5f0000; margin:0px;
+        position:sticky; top:0px;}
         #box header h1{color: red; font-size: clamp(1.5rem, 1rem + 5vw, 3rem);
         text-align: center; }
         #box main{font-size: clamp(1rem 1.5vw 2rem);}
-        #box main details {background-color:#ffff00; margin:10% 10% 0 10%;
-        padding:2% 5%; width:80%; text-align: center;}
-        #box main details summary {font-weight: bold;}
-        #box main details summary p{text-align: justify;}
+        #box main #detail {background-color:#ffff00; margin: 5% 10% 5% 10%;
+        padding:5% 10%;}
+        #box main label{margin: 10% 0% 0% 10%; font-weight:bold;}
+        #box main input{margin: 1% 10% 0% 10%; width:80%; height: 2rem; font-size: 1.5rem;
+        font-weight: bold; padding: 5px 10px; color:red; border:2px solid red;}
+        #box main button {width: 50%; height: 2rem; margin: 5% 25% 5% 25%; 
+        font-size:clamp(1rem 1rem + 3vw 2rem); font-weight: bold;}
+        #box main #rslt{border: 2px solid black; margin: 0% 10% 0 10%; width: 80%;
+        padding: 10px 10px; }
+        #box footer{background-color: #5f0000;}
+        #box footer h3{text-align: center; color:red; align-self: center;}
+        #box main #rslt{font-size: 1.5rem; font-weight:bold; color:red;}
+        
     </style>
     <body>
         <div id="box">
@@ -35,13 +45,14 @@
             <h1>FBZ: Fat Burning Zone</h1>
         </header>
         <main>
+            <div id="detail">
             <details>
-                <summary>What is FBZ: Fat Burning Zone:</summary>
+                <summary style="font-weight:bold;">What is FBZ: Fat Burning Zone:</summary>
                 <p>FBZ stands for Fat Burning Zone. This app calculates your target heart rate zone to help maximize the percentage of fat your body burns during a workout.</p>
-            </details><br>
+            </details></div>
             <label> Enter Date of Birth:</label><br>
-            <input type="date"><br>
-            <button>Submit</button><br>
+            <input type="date" id="dob"><br>
+            <button onclick="dataShow()">Submit</button><br>
             <div id="rslt">Fat Burning Zone .....</div>
 
         </main>
@@ -49,5 +60,25 @@
             <h3>Developed by: ShoaibCodeHub</h3>
         </footer>
         </div>
+
+        <script>
+            let dob = document.getElementById("dob");
+            let result = document.getElementById("rslt");
+
+            function dataShow(){
+                let iniDate = new Date(dob.value);
+                let iniDateMilliSecond = Date.parse(iniDate);
+                let currentDate = Date.now();
+                let subtract = currentDate -iniDateMilliSecond;
+                let age = subtract / 1000 / 60 / 60 / 24 /365;
+                let lfbz = (220 - age) * 0.60;
+                let hfbz = (220 - age) * 0.80;
+
+                result.innerHTML =`<ol><li>Your Age is ${age.toFixed()}</li>
+                <li>your 'Low Fat Burning Zone' is ${lfbz.toFixed()}</li>
+                <li>your 'High Fat Burning Zone' is ${hfbz.toFixed()}</li></ol>`;
+                
+            }
+        </script>
     </body>
 </html>
