@@ -15,20 +15,19 @@
         #box {
             display: grid; grid-template-rows: 20vh 80vh 10vh;
             width: clamp(250px, 100%, 650px);
-            border: 3px solid black;
+           /* border: 3px solid black;*/
             box-shadow: 0px 0px 10px silver;
             margin: auto;
             background-color: white;
         }
-        #box header {align-self: center; background-color: #5f0000; margin:0px;
-        position:sticky; top:0px;}
+        #box header {background-color: #5f0000;  position:sticky; top:0px;}
         #box header h1{color: red; font-size: clamp(1.5rem, 1rem + 5vw, 3rem);
         text-align: center; }
         #box main{font-size: clamp(1rem 1.5vw 2rem);}
         #box main #detail {background-color:#ffff00; margin: 5% 10% 5% 10%;
         padding:5% 10%;}
         #box main label{margin: 10% 0% 0% 10%; font-weight:bold;}
-        #box main input{margin: 1% 10% 0% 10%; width:80%; height: 2rem; font-size: 1.5rem;
+        #box main input{margin: 1% 10% 0% 10%; width:80%; height: auto; font-size: 1.5rem;
         font-weight: bold; padding: 5px 10px; color:red; border:2px solid red;}
         #box main button {width: 50%; height: 2rem; margin: 5% 25% 5% 25%; 
         font-size:clamp(1rem 1rem + 3vw 2rem); font-weight: bold;}
@@ -45,16 +44,19 @@
             <h1>FBZ: Fat Burning Zone</h1>
         </header>
         <main>
+            <section>
             <div id="detail">
             <details>
                 <summary style="font-weight:bold;">What is FBZ: Fat Burning Zone:</summary>
                 <p>FBZ stands for Fat Burning Zone. This app calculates your target heart rate zone to help maximize the percentage of fat your body burns during a workout.</p>
             </details></div>
+            </section>
+            <section>
             <label> Enter Date of Birth:</label><br>
             <input type="date" id="dob"><br>
             <button onclick="dataShow()">Submit</button><br>
             <div id="rslt">Fat Burning Zone .....</div>
-
+            </section>
         </main>
         <footer>
             <h3>Developed by: ShoaibCodeHub</h3>
