@@ -20,22 +20,22 @@
             margin: auto;
             background-color: white;
         }
-        #box header {background-color: #5f0000;  position:sticky; top:0px;}
-        #box header h1{color: red; font-size: clamp(1.5rem, 1rem + 5vw, 3rem);
+        #box header {background-color: #5f0000;  position:sticky; top:0px;  display: grid; align-items: center;}
+        #box header h1{color: red; font-size: clamp(1.5rem, 2rem, 3rem);
         text-align: center; }
-        #box main{font-size: clamp(1rem 1.5vw 2rem);}
+        #box main{font-size: clamp(1rem, 1.5rem, 2rem);}
         #box main #detail {background-color:#ffff00; margin: 5% 10% 5% 10%;
         padding:5% 10%;}
         #box main label{margin: 10% 0% 0% 10%; font-weight:bold;}
-        #box main input{margin: 1% 10% 0% 10%; width:80%; height: auto; font-size: 1.5rem;
+        #box main input{margin: 1% 10% 0% 10%; width:80%; height: auto; font-size: clamp(1rem, 1.5rem, 2rem);
         font-weight: bold; padding: 5px 10px; color:red; border:2px solid red;}
-        #box main button {width: 50%; height: 2rem; margin: 5% 25% 5% 25%; 
-        font-size:clamp(1rem 1rem + 3vw 2rem); font-weight: bold;}
+        #box main button {width: 50%; height:auto; margin: 5% 25% 5% 25%; 
+        font-size: clamp(1rem, 1.5rem, 2rem); font-weight: bold; }
         #box main #rslt{border: 2px solid black; margin: 0% 10% 0 10%; width: 80%;
-        padding: 10px 10px; }
+        padding:2% 2%; box-sizing: border-box; color:red;}
         #box footer{background-color: #5f0000;}
         #box footer h3{text-align: center; color:red; align-self: center;}
-        #box main #rslt{font-size: 1.5rem; font-weight:bold; color:red;}
+        
         
     </style>
     <body>
@@ -76,9 +76,9 @@
                 let lfbz = (220 - age) * 0.60;
                 let hfbz = (220 - age) * 0.80;
 
-                result.innerHTML =`<ol><li>Your Age is ${age.toFixed()}</li>
-                <li>your 'Low Fat Burning Zone' is ${lfbz.toFixed()}</li>
-                <li>your 'High Fat Burning Zone' is ${hfbz.toFixed()}</li></ol>`;
+                result.innerHTML =`<ol><li>Your Age is '<em>${age.toFixed()} </em>'.</li>
+                <li>Your 'Low Fat Burning Zone' is '<em>${lfbz.toFixed()} </em> '.</li>
+                <li>Your 'High Fat Burning Zone' is '<em>${hfbz.toFixed()} </em> '.</li></ol>`;
                 
             }
         </script>
