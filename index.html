@@ -20,32 +20,29 @@
             margin: auto;
             background-color: white;
         }
-        #box header {background-color: #5f0000;  position:sticky; top:0px;  
-            display: grid; grid-template-columns: 30% 70%; align-items:center; text-align:center;}
-        #box header #logo{color:rgb(0,255,0); background-color:rgb(255,0,0); font-weight: bold; 
-        font-size: clamp(1rem, 1.5rem, 2rem); text-shadow: 0px 0px 5px black;}
-        #box header #topText{font-size:clamp(2.5rem, 2rem, 3rem); font-weight: bold; color:rgb(255,255,255); text-shadow: 0px 0px 5px black;}
-        #box main{font-size: clamp(1rem, 1.5rem, 2rem); overflow: auto;}
+        #box header {background-color: #5f0000;  position:sticky; top:0px;}
+        #box header h1{color: red; font-size: clamp(1.5rem, 1rem + 5vw, 3rem);
+        text-align: center; }
+        #box main{font-size: clamp(1rem, 1.5rem, 2rem);}
         #box main #detail {background-color:#ffff00; margin: 5% 10% 5% 10%;
         padding:5% 10%;}
+        #box main section{margin-top:10%;}
         #box main label{margin: 10% 0% 0% 10%; font-weight:bold;}
-        #box main input{margin: 1% 10% 0% 10%; width:80%; height: auto; font-size: clamp(1rem, 1.5rem, 2rem);
+        #box main input{margin: 1% 10% 0% 10%; width:80%; height: auto; font-size: 1.5rem;
         font-weight: bold; padding: 5px 10px; color:red; border:2px solid red;}
-        #box main button {width: 50%; height:auto; margin: 5% 25% 5% 25%;  box-shadow: 0px 0px 10px black;
-        font-size: clamp(1rem, 1.5rem, 2rem); font-weight: bold; background-color:rgb(100,0,0); color:rgb(0,255,0);}
-        #box main button:hover{box-shadow: none; background-color:rgb(150,0,0);}
-        #box main #rslt{border: 2px solid black; margin: 0% 10% 0 10%; width: 80%; border-radius: 10px;
-        padding:2% 2%; box-sizing: border-box; color:red;}
+        #box main button {width: 50%; height:auto;  margin: 5% 25% 5% 25%;  font-weight: bold; box-shadow: 0px 0px 10px black;
+        font-size: clamp(1rem, 1.5rem, 2rem); background-color:rgb(100,0,0); color:rgb(0,255,0)}
+        #box main button:hover{box-shadow: none; background-color: rgb(200,0,0);}
+        #box main #rslt{border: 2px solid black; margin: 0% 10% 0 10%; width: 80%; box-sizing: border-box;
+        padding: 10px 10px; border-radius: 30px; }
         #box footer{background-color: #5f0000;}
-        #box footer h3{text-align: center; color:rgb(255,150,0); align-self: center; background-color:rgb(200,0,0)}
-        
+        #box footer h3{text-align: center; color:red; align-self: center;}
         
     </style>
     <body>
         <div id="box">
         <header>
-            <div id="logo">FBZ</div>
-            <div id="topText">Fat Burning Zone</div>
+            <h1>FBZ: Fat Burning Zone</h1>
         </header>
         <main>
             <section>
@@ -80,9 +77,9 @@
                 let lfbz = (220 - age) * 0.60;
                 let hfbz = (220 - age) * 0.80;
 
-                result.innerHTML =`<ol><li>Your Age is '<em>${age.toFixed()} </em> '.</li>
-                <li>Your 'Low Fat Burning Zone' is '<em>${lfbz.toFixed()} </em> '.</li>
-                <li>Your 'High Fat Burning Zone' is '<em>${hfbz.toFixed()} </em> '.</li></ol>`;
+                result.innerHTML =`<ol><li>Your Age is ${age.toFixed()}</li>
+                <li>your 'Low Fat Burning Zone' is ${lfbz.toFixed()}</li>
+                <li>your 'High Fat Burning Zone' is ${hfbz.toFixed()}</li></ol>`;
                 
             }
         </script>
