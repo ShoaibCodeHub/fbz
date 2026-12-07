@@ -23,7 +23,7 @@
         #box header {background-color: #5f0000;  position:sticky; top:0px;  display: grid; align-items: center;}
         #box header h1{color: red; font-size: clamp(1.5rem, 2rem, 3rem);
         text-align: center; }
-        #box main{font-size: clamp(1rem, 1.5rem, 2rem);}
+        #box main{font-size: clamp(1rem, 1.5rem, 2rem); overflow: auto;}
         #box main #detail {background-color:#ffff00; margin: 5% 10% 5% 10%;
         padding:5% 10%;}
         #box main label{margin: 10% 0% 0% 10%; font-weight:bold;}
@@ -76,7 +76,7 @@
                 let lfbz = (220 - age) * 0.60;
                 let hfbz = (220 - age) * 0.80;
 
-                result.innerHTML =`<ol><li>Your Age is '<em>${age.toFixed()} </em>'.</li>
+                result.innerHTML =`<ol><li>Your Age is '<em>${age.toFixed()} </em> '.</li>
                 <li>Your 'Low Fat Burning Zone' is '<em>${lfbz.toFixed()} </em> '.</li>
                 <li>Your 'High Fat Burning Zone' is '<em>${hfbz.toFixed()} </em> '.</li></ol>`;
                 
